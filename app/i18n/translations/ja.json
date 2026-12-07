@@ -47,6 +47,8 @@
     "invitationLink": "招待リンク",
     "chooseCard": "カードを選ぶ",
     "participants": "参加者",
+    "kickParticipant": "参加者を退出させる",
+    "kickParticipantDescription": "{name} をルームから退出させ、投票、コメント、見積もりの回答を削除しますか？",
     "revealVotes": "投票を公開",
     "becomeHost": "ホストになる",
     "removeHostStatus": "ホストを辞める",

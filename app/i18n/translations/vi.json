@@ -47,6 +47,8 @@
     "invitationLink": "Liên kết mời",
     "chooseCard": "Chọn lá bài của bạn",
     "participants": "Người tham gia",
+    "kickParticipant": "Xóa người tham gia",
+    "kickParticipantDescription": "Xóa {name} khỏi phòng và xóa phiếu bầu, bình luận và câu trả lời ước tính của họ?",
     "revealVotes": "Công bố phiếu bầu",
     "becomeHost": "Trở thành chủ phòng",
     "removeHostStatus": "Thôi làm chủ phòng",

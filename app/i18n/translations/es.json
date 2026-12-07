@@ -47,6 +47,8 @@
     "invitationLink": "Enlace de invitación",
     "chooseCard": "Elige tu carta",
     "participants": "Participantes",
+    "kickParticipant": "Eliminar participante",
+    "kickParticipantDescription": "¿Quieres eliminar a {name} de la sala y borrar su voto, comentario y respuestas de estimación?",
     "revealVotes": "Revelar votos",
     "becomeHost": "Ser anfitrión",
     "removeHostStatus": "Dejar de ser anfitrión",

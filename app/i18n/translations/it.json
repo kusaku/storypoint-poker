@@ -47,6 +47,8 @@
     "invitationLink": "Link di invito",
     "chooseCard": "Scegli la tua carta",
     "participants": "Partecipanti",
+    "kickParticipant": "Rimuovi partecipante",
+    "kickParticipantDescription": "Vuoi rimuovere {name} dalla stanza ed eliminare il suo voto, il commento e le risposte di stima?",
     "revealVotes": "Rivela i voti",
     "becomeHost": "Diventa moderatore",
     "removeHostStatus": "Lascia il ruolo di moderatore",

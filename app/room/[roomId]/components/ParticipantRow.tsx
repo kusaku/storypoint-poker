@@ -4,17 +4,40 @@ import { useLanguage } from '@/app/i18n/language-provider'
 import type { Participant } from '@/app/types/room'
 import { getDropdownsByTaskType, taskTypeLabel } from '@/app/wizard-data'
 
-export function ParticipantRow({ user, current, revealed }: { user: Participant; current: boolean; revealed: boolean }) {
+interface ParticipantRowProps {
+  user: Participant
+  current: boolean
+  revealed: boolean
+  disabled: boolean
+  onRequestKick?: (participantId: string) => void
+}
+
+export function ParticipantRow({ user, current, revealed, disabled, onRequestKick }: ParticipantRowProps) {
   const { t } = useLanguage()
   const initials = user.name.split(/\s+/).slice(0, 2).map((word) => Array.from(word)[0]).join('').toLocaleUpperCase()
   const color = parseInt(user.id.slice(0, 2), 16) % 4
+  const kickLabel = onRequestKick ? t('room.kickParticipant') : ''
   const wizard = revealed ? user.wizardAnswers : null
   const comment = revealed ? user.comment?.trim() : null
 
   return (
     <li className="participant">
       <div className="participant-row">
-        <span className="avatar" data-color={color} aria-hidden="true">{initials}</span>
+        {onRequestKick ? (
+          <button
+            className="avatar avatar-kick"
+            data-color={color}
+            type="button"
+            title={kickLabel}
+            aria-label={`${kickLabel} · ${user.name}`}
+            aria-haspopup="dialog"
+            disabled={disabled}
+            onClick={() => onRequestKick(user.id)}
+          >
+            <span aria-hidden="true">{initials}</span>
+            <Icon name="userRemove" size={17} />
+          </button>
+        ) : <span className="avatar" data-color={color} aria-hidden="true">{initials}</span>}
         <div className="participant-info">
           <bdi className="participant-name">{user.name}</bdi>
           {(current || user.isHost) && (

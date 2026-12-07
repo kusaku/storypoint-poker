@@ -81,8 +81,8 @@ export function RoomHeader({ roomId, connection, round, onResetRound }: RoomHead
       </div>
       {onResetRound && roundToReset !== null && roundToReset === round && (
         <Dialog title={t('room.resetRound')} onClose={() => setRoundToReset(null)}>
-          <p className="round-reset-copy">{t('room.resetRoundDescription')}</p>
-          <div className="round-reset-actions">
+          <p className="room-dialog-copy">{t('room.resetRoundDescription')}</p>
+          <div className="room-dialog-actions">
             <button className="button button-outline" type="button" onClick={() => setRoundToReset(null)}>
               {t('common.cancel')}
             </button>

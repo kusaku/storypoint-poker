@@ -38,6 +38,11 @@ function publish(room) {
   }
 }
 
+function disconnectKicked(socket) {
+  socket.emit(events.ROOM_KICKED)
+  socket.disconnect()
+}
+
 function registerRooms(io, { participantGraceMs = 60_000 } = {}) {
   const rooms = new Map()
 
@@ -60,16 +65,18 @@ function registerRooms(io, { participantGraceMs = 60_000 } = {}) {
 
   io.on('connection', (socket) => {
     socket.on(events.JOIN_ROOM, (payload) => {
-      const { roomId, userName, asHost } = payload ?? {}
+      const { roomId, userName, asHost, viewerId } = payload ?? {}
       const name = normalizeName(userName)
       if (!name || !isRoomId(roomId)) return
+
+      let room = rooms.get(roomId)
+      if (room?.kickedIds.has(viewerId)) return disconnectKicked(socket)
 
       const membership = socket.data.membership
       if (membership && (membership.room.id !== roomId || membership.user.name !== name)) leave(socket)
 
-      let room = rooms.get(roomId)
       if (!room) {
-        room = { id: roomId, users: new Map(), round: 1, revealed: false }
+        room = { id: roomId, users: new Map(), kickedIds: new Set(), round: 1, revealed: false }
         rooms.set(roomId, room)
       }
       let user = room.users.get(name)
@@ -130,6 +137,24 @@ function registerRooms(io, { participantGraceMs = 60_000 } = {}) {
       room.revealed = false
       for (const member of room.users.values()) member.ballot = { ...emptyBallot }
     })
+
+    onAction(events.KICK_PARTICIPANT, (room, user, { participantId }) => {
+      if (!user.isHost || participantId === user.id) return false
+      for (const target of room.users.values()) {
+        if (target.id !== participantId) continue
+
+        clearTimeout(target.expiry)
+        room.users.delete(target.name)
+        room.kickedIds.add(participantId)
+        for (const peer of target.sockets) {
+          // Skip the normal disconnect grace period for a removed participant.
+          delete peer.data.membership
+          disconnectKicked(peer)
+        }
+        return
+      }
+      return false
+    }, false)
 
     onAction(events.BECOME_HOST, (_room, user) => { user.isHost = true }, false)
     onAction(events.REMOVE_HOST, (_room, user) => { user.isHost = false }, false)

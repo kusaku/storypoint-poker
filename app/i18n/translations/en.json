@@ -47,6 +47,8 @@
     "invitationLink": "Invite link",
     "chooseCard": "Choose your card",
     "participants": "Participants",
+    "kickParticipant": "Remove participant",
+    "kickParticipantDescription": "Remove {name} from the room and discard their vote, comment, and estimation answers?",
     "revealVotes": "Reveal votes",
     "becomeHost": "Become a host",
     "removeHostStatus": "Step down as host",

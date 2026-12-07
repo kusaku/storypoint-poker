@@ -97,12 +97,12 @@
   box-shadow: inset 0 0 0 1px var(--accent);
 }
 
-.round-reset-copy {
+.room-dialog-copy {
   color: var(--muted);
   font-size: .94rem;
 }
 
-.round-reset-actions {
+.room-dialog-actions {
   display: flex;
   justify-content: end;
   flex-wrap: wrap;
@@ -441,6 +441,11 @@
   padding: 0;
 }
 
+.participant {
+  --avatar-size: 34px;
+  --participant-gap: 9px;
+}
+
 .participant + .participant {
   border-block-start: 1px solid var(--line);
 }
@@ -449,7 +454,7 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 9px;
+  gap: var(--participant-gap);
   min-block-size: 58px;
   padding-block: 8px;
 }
@@ -457,8 +462,8 @@
 .avatar {
   display: grid;
   place-items: center;
-  inline-size: 34px;
-  block-size: 34px;
+  inline-size: var(--avatar-size);
+  block-size: var(--avatar-size);
   overflow: hidden;
   border-radius: 11px;
   background: var(--accent-soft);
@@ -481,6 +486,43 @@
 .avatar[data-color='3'] {
   background: light-dark(#fff1d1, #432f15);
   color: light-dark(#784a15, #ffcf90);
+}
+
+.avatar-kick {
+  position: relative;
+  padding: 0;
+  border: 0;
+}
+
+.avatar-kick > * {
+  grid-area: 1 / 1;
+}
+
+.avatar-kick > svg {
+  color: var(--danger);
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  .avatar-kick:enabled:is(:hover, :focus-visible) > span {
+    visibility: hidden;
+  }
+
+  .avatar-kick:enabled:is(:hover, :focus-visible) > svg {
+    visibility: visible;
+  }
+}
+
+@media (hover: none) {
+  .avatar-kick:enabled > svg {
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-end: 0;
+    padding: 2px;
+    border-radius: 6px;
+    background: var(--surface);
+    visibility: visible;
+  }
 }
 
 .participant-info {
@@ -534,7 +576,7 @@
 
 .participant-comment, .participant-details {
   margin-block: 0 10px;
-  margin-inline-start: 43px;
+  margin-inline-start: calc(var(--avatar-size) + var(--participant-gap));
   padding: 8px 10px;
   border-radius: 8px;
   background: var(--subtle);
@@ -1191,6 +1233,10 @@ details[open] > summary svg {
 }
 
 @media (pointer: coarse) {
+  .participant {
+    --avatar-size: 44px;
+  }
+
   .invite-button.icon-button {
     min-inline-size: 44px;
     min-block-size: 44px;

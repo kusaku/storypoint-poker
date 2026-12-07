@@ -47,6 +47,8 @@
     "invitationLink": "Tautan undangan",
     "chooseCard": "Pilih kartu Anda",
     "participants": "Peserta",
+    "kickParticipant": "Keluarkan peserta",
+    "kickParticipantDescription": "Keluarkan {name} dari ruang dan hapus suara, komentar, serta jawaban estimasinya?",
     "revealVotes": "Tampilkan suara",
     "becomeHost": "Jadi tuan rumah",
     "removeHostStatus": "Berhenti menjadi tuan rumah",

@@ -47,6 +47,8 @@
     "invitationLink": "邀請連結",
     "chooseCard": "選擇估算卡牌",
     "participants": "參與者",
+    "kickParticipant": "移除參與者",
+    "kickParticipantDescription": "要將 {name} 移出房間，並刪除其投票、留言和估算答案嗎？",
     "revealVotes": "公開投票結果",
     "becomeHost": "成為主持人",
     "removeHostStatus": "卸任主持人",

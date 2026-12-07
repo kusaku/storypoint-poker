@@ -47,6 +47,8 @@
     "invitationLink": "Uitnodigingslink",
     "chooseCard": "Kies uw kaart",
     "participants": "Deelnemers",
+    "kickParticipant": "Deelnemer verwijderen",
+    "kickParticipantDescription": "Wil je {name} uit de ruimte verwijderen en diens stem, opmerking en schattingsantwoorden wissen?",
     "revealVotes": "Stemmen onthullen",
     "becomeHost": "Host worden",
     "removeHostStatus": "Hostrol neerleggen",

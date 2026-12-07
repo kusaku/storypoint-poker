@@ -47,6 +47,8 @@
     "invitationLink": "Davet bağlantısı",
     "chooseCard": "Kartınızı seçin",
     "participants": "Katılımcılar",
+    "kickParticipant": "Katılımcıyı çıkar",
+    "kickParticipantDescription": "{name} adlı katılımcı odadan çıkarılsın ve oyu, yorumu ve tahmin yanıtları silinsin mi?",
     "revealVotes": "Oyları açıkla",
     "becomeHost": "Oturum sahibi ol",
     "removeHostStatus": "Oturum sahipliğini bırak",

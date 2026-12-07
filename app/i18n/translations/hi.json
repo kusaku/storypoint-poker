@@ -47,6 +47,8 @@
     "invitationLink": "आमंत्रण लिंक",
     "chooseCard": "अपना कार्ड चुनें",
     "participants": "प्रतिभागी",
+    "kickParticipant": "प्रतिभागी को हटाएँ",
+    "kickParticipantDescription": "क्या आप {name} को कमरे से हटाना और उनका वोट, टिप्पणी और अनुमान के जवाब मिटाना चाहते हैं?",
     "revealVotes": "वोट दिखाएँ",
     "becomeHost": "होस्ट बनें",
     "removeHostStatus": "होस्ट की भूमिका छोड़ें",

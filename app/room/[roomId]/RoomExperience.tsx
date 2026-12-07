@@ -87,6 +87,7 @@ function ActiveRoom({ roomId, name, asHost }: { roomId: string; name: string; as
             isHost={isHost}
             revealed={state.revealed}
             disabled={!ready}
+            onKick={(participantId) => send('KICK_PARTICIPANT', { participantId })}
             onReveal={() => send('REVEAL_VOTES', undefined)}
             onReset={resetRound}
             onBecomeHost={() => setHostInUrl(true)}

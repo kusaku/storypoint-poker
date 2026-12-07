@@ -47,6 +47,8 @@
     "invitationLink": "رابط الدعوة",
     "chooseCard": "اختر بطاقتك",
     "participants": "المشاركون",
+    "kickParticipant": "إزالة المشارك",
+    "kickParticipantDescription": "هل تريد إزالة {name} من الغرفة وحذف تصويته وتعليقه وإجاباته في مساعد التقدير؟",
     "revealVotes": "كشف الأصوات",
     "becomeHost": "تولَّ دور المضيف",
     "removeHostStatus": "التنازل عن دور المضيف",

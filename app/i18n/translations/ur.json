@@ -47,6 +47,8 @@
     "invitationLink": "دعوتی لنک",
     "chooseCard": "اپنا کارڈ منتخب کریں",
     "participants": "شرکاء",
+    "kickParticipant": "شرکت کنندہ کو ہٹائیں",
+    "kickParticipantDescription": "کیا {name} کو کمرے سے ہٹا کر ان کا ووٹ، تبصرہ اور تخمینے کے جوابات حذف کر دیں؟",
     "revealVotes": "ووٹ ظاہر کریں",
     "becomeHost": "میزبان بنیں",
     "removeHostStatus": "میزبانی چھوڑیں",

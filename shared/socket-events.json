@@ -1,11 +1,13 @@
 {
   "JOIN_ROOM": "join-room",
   "ROOM_STATE": "room-state",
+  "ROOM_KICKED": "room-kicked",
   "VOTE": "vote",
   "COMMENT": "comment",
   "WIZARD_ANSWERS": "wizard-answers",
   "REVEAL_VOTES": "reveal-votes",
   "RESET_VOTES": "reset-votes",
+  "KICK_PARTICIPANT": "kick-participant",
   "BECOME_HOST": "become-host",
   "REMOVE_HOST": "remove-host"
 }

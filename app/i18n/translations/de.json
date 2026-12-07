@@ -47,6 +47,8 @@
     "invitationLink": "Einladungslink",
     "chooseCard": "Wählen Sie Ihre Karte",
     "participants": "Teilnehmer",
+    "kickParticipant": "Teilnehmende Person entfernen",
+    "kickParticipantDescription": "Möchtest du {name} aus dem Raum entfernen und die Stimme, den Kommentar und die Antworten zur Schätzung löschen?",
     "revealVotes": "Stimmen aufdecken",
     "becomeHost": "Host werden",
     "removeHostStatus": "Host-Rolle abgeben",

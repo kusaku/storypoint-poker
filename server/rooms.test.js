@@ -133,6 +133,83 @@ test('shares a named seat across tabs and restores its ballot using the room lin
   assert.equal(restored.state.users.find(({ id }) => id === restored.state.viewerId).isHost, true)
 })
 
+test('only a host can kick another participant and disconnect all their tabs', async (t) => {
+  const join = await setup(t)
+  const host = await join('Taylor', true)
+  const guest = await join('Morgan')
+  const otherTab = await join('Morgan')
+  const participantId = guest.state.viewerId
+
+  await action(guest.socket, events.KICK_PARTICIPANT, { participantId: host.state.viewerId })
+  await action(host.socket, events.KICK_PARTICIPANT, { participantId: host.state.viewerId })
+  await action(guest.socket, events.COMMENT, { comment: 'Discuss dependencies' })
+  const voted = roomState(host.socket, ({ users }) => users.some(({ id, hasVoted }) => id === participantId && hasVoted))
+  await action(otherTab.socket, events.VOTE, { vote: 8 })
+  assert.deepEqual((await voted).users.map(({ name }) => name), ['Taylor', 'Morgan'])
+
+  const updated = roomState(host.socket, ({ users }) => users.length === 1)
+  const kicked = [guest.socket, otherTab.socket].map(async (socket) => {
+    const signal = AbortSignal.timeout(2500)
+    const [, [reason]] = await Promise.all([
+      once(socket, events.ROOM_KICKED, { signal }),
+      once(socket, 'disconnect', { signal }),
+    ])
+    assert.equal(reason, 'io server disconnect')
+  })
+  await action(host.socket, events.KICK_PARTICIPANT, { participantId })
+  const [state] = await Promise.all([updated, ...kicked])
+  assert.equal(state.round, 1)
+  assert.equal(state.revealed, false)
+  assert.equal(state.users[0].id, host.state.viewerId)
+
+  const fresh = await join('Morgan')
+  assert.notEqual(fresh.state.viewerId, participantId)
+  assert.deepEqual(fresh.state.ballot, { vote: null, comment: null, wizardAnswers: null })
+})
+
+test('kicking an offline participant removes their revealed ballot and rejects their reconnect', async (t) => {
+  const join = await setup(t)
+  const host = await join('Taylor', true)
+  const guest = await join('Morgan')
+  const participantId = guest.state.viewerId
+  await action(host.socket, events.VOTE, { vote: 3 })
+  await action(guest.socket, events.VOTE, { vote: 8 })
+  await action(guest.socket, events.COMMENT, { comment: 'Discuss dependencies' })
+  await action(guest.socket, events.WIZARD_ANSWERS, {
+    wizardAnswers: {
+      taskType: 'technical-implementation',
+      answers: { scope: { option: 'wizardData.multipleLayers' } },
+    },
+  })
+
+  const revealed = roomState(host.socket, (state) => state.revealed)
+  await action(host.socket, events.REVEAL_VOTES)
+  const ballot = (await revealed).users.find(({ id }) => id === participantId)
+  assert.equal(ballot.vote, 8)
+  assert.equal(ballot.comment, 'Discuss dependencies')
+  assert.ok(ballot.wizardAnswers)
+
+  const offline = roomState(host.socket, ({ users }) => users.some(({ id, connected }) => id === participantId && !connected))
+  guest.socket.disconnect()
+  await offline
+
+  const updated = roomState(host.socket, ({ users }) => users.length === 1)
+  await action(host.socket, events.KICK_PARTICIPANT, { participantId })
+  const state = await updated
+  assert.equal(state.round, 1)
+  assert.equal(state.revealed, true)
+  assert.deepEqual(state.users.map(({ vote }) => vote), [3])
+
+  const signal = AbortSignal.timeout(2500)
+  const connected = once(guest.socket, 'connect', { signal })
+  guest.socket.connect()
+  await connected
+  const kicked = once(guest.socket, events.ROOM_KICKED, { signal })
+  guest.socket.emit(events.JOIN_ROOM, { roomId, userName: 'Morgan', viewerId: participantId })
+  await kicked
+  assert.deepEqual((await join('Chris')).state.users.map(({ name }) => name), ['Taylor', 'Chris'])
+})
+
 test('only a host can reset a round before votes are revealed', async (t) => {
   const join = await setup(t)
   const host = await join('Taylor', true)

@@ -15,6 +15,7 @@ type RoomActions = {
   WIZARD_ANSWERS: { wizardAnswers: WizardAnswers }
   REVEAL_VOTES: undefined
   RESET_VOTES: undefined
+  KICK_PARTICIPANT: { participantId: string }
 }
 
 export type Connection = 'connecting' | 'connected' | 'disconnected'
@@ -28,10 +29,11 @@ export function useRoom(roomId: string, userName: string, asHost: boolean) {
 
   useEffect(() => {
     const client = io({ autoConnect: false, reconnectionDelayMax: 20_000 })
+    let viewerId: string | undefined
     socket.current = client
 
     client.on('connect', () => {
-      client.emit(events.JOIN_ROOM, { roomId, userName, asHost: urlHost.current })
+      client.emit(events.JOIN_ROOM, { roomId, userName, asHost: urlHost.current, viewerId })
     })
 
     function handleDisconnect() {
@@ -41,7 +43,9 @@ export function useRoom(roomId: string, userName: string, asHost: boolean) {
 
     client.on('connect_error', handleDisconnect)
     client.on('disconnect', handleDisconnect)
+    client.on(events.ROOM_KICKED, () => window.location.replace('/'))
     client.on(events.ROOM_STATE, (nextState: RoomState) => {
+      viewerId = nextState.viewerId
       const isHost = nextState.users.some(({ id, isHost }) => id === nextState.viewerId && isHost)
       if (isHost !== urlHost.current && !pendingHost.current) {
         const url = new URL(window.location.href)

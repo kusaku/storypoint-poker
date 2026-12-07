@@ -47,6 +47,8 @@
     "invitationLink": "Ссылка-приглашение",
     "chooseCard": "Выберите карту",
     "participants": "Участники",
+    "kickParticipant": "Удалить участника",
+    "kickParticipantDescription": "Удалить {name} из комнаты вместе с голосом, комментарием и ответами помощника оценки?",
     "revealVotes": "Показать голоса",
     "becomeHost": "Стать ведущим",
     "removeHostStatus": "Перестать быть ведущим",

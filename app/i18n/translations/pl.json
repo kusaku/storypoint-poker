@@ -47,6 +47,8 @@
     "invitationLink": "Link z zaproszeniem",
     "chooseCard": "Wybierz kartę",
     "participants": "Uczestnicy",
+    "kickParticipant": "Usuń uczestnika",
+    "kickParticipantDescription": "Czy usunąć uczestnika {name} z pokoju razem z jego głosem, komentarzem i odpowiedziami dotyczącymi szacowania?",
     "revealVotes": "Odsłoń głosy",
     "becomeHost": "Zostań prowadzącym",
     "removeHostStatus": "Zrezygnuj z roli prowadzącego",

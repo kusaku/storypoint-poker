@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { Dialog } from '@/app/components/Dialog'
 import { Icon } from '@/app/components/Icon'
 import { useLanguage } from '@/app/i18n/language-provider'
 import type { Participant } from '@/app/types/room'
@@ -9,6 +11,7 @@ interface ParticipantsPanelProps {
   isHost: boolean
   revealed: boolean
   disabled: boolean
+  onKick: (participantId: string) => void
   onReveal: () => void
   onReset: () => void
   onBecomeHost: () => void
@@ -16,9 +19,11 @@ interface ParticipantsPanelProps {
 }
 
 export function ParticipantsPanel({
-  users, viewerId, isHost, revealed, disabled, onReveal, onReset, onBecomeHost, onRemoveHost,
+  users, viewerId, isHost, revealed, disabled, onKick, onReveal, onReset, onBecomeHost, onRemoveHost,
 }: ParticipantsPanelProps) {
   const { t } = useLanguage()
+  const [kickId, setKickId] = useState<string | null>(null)
+  const kickTarget = isHost && kickId ? users.find(({ id }) => id === kickId) : undefined
   const votes = users.filter((user) => user.hasVoted).length
   const progress = t('room.progress', { voted: votes, total: users.length })
 
@@ -34,8 +39,39 @@ export function ParticipantsPanel({
         <progress aria-label={progress} max={Math.max(1, users.length)} value={votes} />
       </div>
       <ul className="participant-list">
-        {users.map((user) => <ParticipantRow key={user.id} user={user} current={user.id === viewerId} revealed={revealed} />)}
+        {users.map((user) => (
+          <ParticipantRow
+            key={user.id}
+            user={user}
+            current={user.id === viewerId}
+            revealed={revealed}
+            disabled={disabled}
+            onRequestKick={isHost && user.id !== viewerId ? setKickId : undefined}
+          />
+        ))}
       </ul>
+      {kickTarget && (
+        <Dialog title={t('room.kickParticipant')} onClose={() => setKickId(null)}>
+          <p className="room-dialog-copy">{t('room.kickParticipantDescription', { name: kickTarget.name })}</p>
+          <div className="room-dialog-actions">
+            <button className="button button-outline" type="button" onClick={() => setKickId(null)}>
+              {t('common.cancel')}
+            </button>
+            <button
+              className="button button-primary"
+              type="button"
+              disabled={disabled}
+              onClick={() => {
+                onKick(kickTarget.id)
+                setKickId(null)
+              }}
+            >
+              <Icon name="userRemove" size={16} />
+              {t('common.remove')}
+            </button>
+          </div>
+        </Dialog>
+      )}
       <div className="host-controls">
         {isHost && (
           <button

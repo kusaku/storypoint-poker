@@ -47,6 +47,8 @@
     "invitationLink": "초대 링크",
     "chooseCard": "카드를 선택하세요",
     "participants": "참가자",
+    "kickParticipant": "참가자 내보내기",
+    "kickParticipantDescription": "{name} 님을 방에서 내보내고 투표, 댓글, 추정 답변을 삭제할까요?",
     "revealVotes": "투표 공개",
     "becomeHost": "진행자 되기",
     "removeHostStatus": "진행자 역할 내려놓기",
